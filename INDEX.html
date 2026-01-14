@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ ANIMATED BIRTHDAY EXTRAVAGANZA! 🎉</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700;800&family=Poppins:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --rainbow-1: #ff4d8d;
+            --rainbow-2: #ffd700;
+            --rainbow-3: #00d2ff;
+            --rainbow-4: #9d4dff;
+            --rainbow-5: #34c759;
+            --rainbow-6: #ff9900;
+        }
+
+        body {
+            background: #000;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            animation: bgPulse 10s infinite alternate;
+        }
+
+        @keyframes bgPulse {
+            0% { background: linear-gradient(45deg, #000428, #004e92); }
+            20% { background: linear-gradient(45deg, #004e92, #8a2be2); }
+            40% { background: linear-gradient(45deg, #8a2be2, #ff4d8d); }
+            60% { background: linear-gradient(45deg, #ff4d8d, #ffd700); }
+            80% { background: linear-gradient(45deg, #ffd700, #34c759); }
+            100% { background: linear-gradient(45deg, #34c759, #000428); }
+        }
+
+        /* NEON BACKGROUND GRID */
+        .neon-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 77, 141, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 77, 141, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s infinite linear;
+            z-index: -2;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* FLOATING ORBS */
+        .orb-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.3;
+            animation: orbFloat 20s infinite ease-in-out;
+        }
+
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(100px, 50px) scale(1.2); }
+            50% { transform: translate(50px, 100px) scale(0.8); }
+            75% { transform: translate(-100px, 50px) scale(1.1); }
+        }
+
+        /* GLITCH EFFECT */
+        .glitch-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.1;
+        }
+
+        .glitch-line {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: var(--rainbow-3);
+            animation: glitchMove 0.1s infinite;
+        }
+
+        @keyframes glitchMove {
+            0% { transform: translateX(0); opacity: 0; }
+            50% { transform: translateX(5px); opacity: 1; }
+            100% { transform: translateX(-5px); opacity: 0; }
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+            animation: containerFloat 6s infinite ease-in-out;
+        }
+
+        @keyframes containerFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-10px) rotate(0.5deg); }
+            75% { transform: translateY(10px) rotate(-0.5deg); }
+        }
+
+        /* HERO SECTION - LIQUID ANIMATION */
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            position: relative;
+            animation: heroWave 8s infinite ease-in-out;
+        }
+
+        @keyframes heroWave {
+            0%, 100% { transform: translateY(0) skew(0deg); }
+            33% { transform: translateY(-20px) skew(1deg); }
+            66% { transform: translateY(10px) skew(-1deg); }
+        }
+
+        .title-wrapper {
+            display: inline-block;
+            position: relative;
+            animation: titlePulse 2s infinite alternate;
+        }
+
+        @keyframes titlePulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+
+        .birthday-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 8rem;
+            background: linear-gradient(45deg, 
+                var(--rainbow-1), 
+                var(--rainbow-2), 
+                var(--rainbow-3), 
+                var(--rainbow-4),
+                var(--rainbow-5),
+                var(--rainbow-6));
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: rainbowText 4s infinite linear, textGlitch 3s infinite;
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        @keyframes rainbowText {
+            0% { background-position: 0% 50%; filter: hue-rotate(0deg); }
+            100% { background-position: 100% 50%; filter: hue-rotate(360deg); }
+        }
+
+        @keyframes textGlitch {
+            0%, 100% { text-shadow: 2px 2px 0 var(--rainbow-3), -2px -2px 0 var(--rainbow-1); }
+            25% { text-shadow: -2px 2px 0 var(--rainbow-2), 2px -2px 0 var(--rainbow-4); }
+            50% { text-shadow: 2px -2px 0 var(--rainbow-5), -2px 2px 0 var(--rainbow-6); }
+            75% { text-shadow: -2px -2px 0 var(--rainbow-3), 2px 2px 0 var(--rainbow-1); }
+        }
+
+        /* DATE BANNER - SPINNING */
+        .date-banner {
+            display: inline-flex;
+            align-items: center;
+            gap: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            padding: 25px 60px;
+            border-radius: 60px;
+            margin: 40px auto;
+            border: 3px solid transparent;
+            animation: 
+                dateSpin 10s infinite linear,
+                borderRainbow 3s infinite alternate;
+            transform-style: preserve-3d;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes dateSpin {
+            0% { transform: rotateY(0deg) scale(1); }
+            50% { transform: rotateY(180deg) scale(1.1); }
+            100% { transform: rotateY(360deg) scale(1); }
+        }
+
+        @keyframes borderRainbow {
+            0% { border-color: var(--rainbow-1); box-shadow: 0 0 40px var(--rainbow-1); }
+            20% { border-color: var(--rainbow-2); box-shadow: 0 0 40px var(--rainbow-2); }
+            40% { border-color: var(--rainbow-3); box-shadow: 0 0 40px var(--rainbow-3); }
+            60% { border-color: var(--rainbow-4); box-shadow: 0 0 40px var(--rainbow-4); }
+            80% { border-color: var(--rainbow-5); box-shadow: 0 0 40px var(--rainbow-5); }
+            100% { border-color: var(--rainbow-6); box-shadow: 0 0 40px var(--rainbow-6); }
+        }
+
+        .date-icon {
+            font-size: 4rem;
+            animation: iconDance 2s infinite ease-in-out;
+        }
+
+        @keyframes iconDance {
+            0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+            25% { transform: translateY(-30px) rotate(90deg) scale(1.2); }
+            50% { transform: translateY(0) rotate(180deg) scale(1); }
+            75% { transform: translateY(30px) rotate(270deg) scale(1.2); }
+        }
+
+        .date-text {
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--rainbow-2), white, var(--rainbow-3));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: dateShimmer 2s infinite alternate;
+            text-shadow: 0 0 30px currentColor;
+        }
+
+        @keyframes dateShimmer {
+            0% { filter: hue-rotate(0deg) brightness(1); }
+            100% { filter: hue-rotate(360deg) brightness(1.5); }
+        }
+
+        /* NAME DISPLAY - BOUNCE EFFECT */
+        .her-name-display {
+            font-size: 6rem;
+            margin: 50px 0;
+            animation: 
+                nameBounce 1.5s infinite ease-in-out,
+                nameRainbow 5s infinite linear;
+            display: inline-block;
+            position: relative;
+        }
+
+        @keyframes nameBounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            10% { transform: translateY(-50px) scale(1.1); }
+            20% { transform: translateY(0) scale(1); }
+            30% { transform: translateY(-30px) scale(1.05); }
+            40% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.02); }
+        }
+
+        @keyframes nameRainbow {
+            0% { color: var(--rainbow-1); text-shadow: 0 0 40px var(--rainbow-1); }
+            20% { color: var(--rainbow-2); text-shadow: 0 0 40px var(--rainbow-2); }
+            40% { color: var(--rainbow-3); text-shadow: 0 0 40px var(--rainbow-3); }
+            60% { color: var(--rainbow-4); text-shadow: 0 0 40px var(--rainbow-4); }
+            80% { color: var(--rainbow-5); text-shadow: 0 0 40px var(--rainbow-5); }
+            100% { color: var(--rainbow-6); text-shadow: 0 0 40px var(--rainbow-6); }
+        }
+
+        /* FLOATING LETTERS ANIMATION */
+        .floating-letters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .letter {
+            font-size: 3.5rem;
+            font-weight: 900;
+            animation: letterFloat 3s infinite ease-in-out;
+            animation-delay: calc(var(--i) * 0.2s);
+            text-shadow: 0 0 20px currentColor;
+        }
+
+        @keyframes letterFloat {
+            0%, 100% { 
+                transform: translateY(0) rotate(0deg) scale(1); 
+                color: var(--rainbow-1);
+            }
+            25% { 
+                transform: translateY(-40px) rotate(-10deg) scale(1.3); 
+                color: var(--rainbow-3);
+            }
+            50% { 
+                transform: translateY(0) rotate(10deg) scale(1); 
+                color: var(--rainbow-5);
+            }
+            75% { 
+                transform: translateY(40px) rotate(-10deg) scale(1.2); 
+                color: var(--rainbow-2);
+            }
+        }
+
+        /* 3D MESSAGE CUBES */
+        .cubes-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 50px;
+            margin: 100px auto;
+            perspective: 1000px;
+        }
+
+        .message-cube {
+            height: 400px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: cubeRotate 20s infinite linear;
+            cursor: pointer;
+        }
+
+        @keyframes cubeRotate {
+            0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+            100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
+        }
+
+        .cube-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border: 3px solid;
+            border-image: linear-gradient(45deg, var(--rainbow-1), var(--rainbow-3)) 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            animation: faceGlow 4s infinite alternate;
+        }
+
+        @keyframes faceGlow {
+            0% { box-shadow: inset 0 0 50px var(--rainbow-1); }
+            100% { box-shadow: inset 0 0 50px var(--rainbow-3); }
+        }
+
+        .cube-face:nth-child(1) { transform: translateZ(200px); }
+        .cube-face:nth-child(2) { transform: rotateY(90deg) translateZ(200px); }
+        .cube-face:nth-child(3) { transform: rotateY(180deg) translateZ(200px); }
+        .cube-face:nth-child(4) { transform: rotateY(-90deg) translateZ(200px); }
+        .cube-face:nth-child(5) { transform: rotateX(90deg) translateZ(200px); }
+        .cube-face:nth-child(6) { transform: rotateX(-90deg) translateZ(200px); }
+
+        /* ANIMATED PARTICLE TEXT */
+        .particle-text {
+            font-size: 4rem;
+            text-align: center;
+            margin: 80px 0;
+            position: relative;
+        }
+
+        .particle-word {
+            display: inline-block;
+            position: relative;
+            animation: wordShake 2s infinite ease-in-out;
+        }
+
+        @keyframes wordShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        /* LIQUID PHOTO GALLERY */
+        .liquid-gallery {
+            display: flex;
+            gap: 40px;
+            margin: 100px auto;
+            padding: 40px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            animation: galleryFloat 10s infinite ease-in-out;
+        }
+
+        @keyframes galleryFloat {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(100px); }
+        }
+
+        .liquid-photo {
+            min-width: 350px;
+            height: 500px;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            overflow: hidden;
+            position: relative;
+            animation: liquidMorph 8s infinite ease-in-out;
+            filter: drop-shadow(0 0 30px currentColor);
+        }
+
+        @keyframes liquidMorph {
+            0%, 100% { 
+                border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; 
+                background: var(--rainbow-1);
+            }
+            25% { 
+                border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%; 
+                background: var(--rainbow-3);
+            }
+            50% { 
+                border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%; 
+                background: var(--rainbow-5);
+            }
+            75% { 
+                border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%; 
+                background: var(--rainbow-2);
+            }
+        }
+
+        .liquid-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: photoFlow 10s infinite linear;
+            mix-blend-mode: screen;
+        }
+
+        @keyframes photoFlow {
+            0% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.2) rotate(180deg); }
+            100% { transform: scale(1) rotate(360deg); }
+        }
+
+        /* WARP BUTTONS */
+        .warp-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin: 100px auto;
+            perspective: 1000px;
+        }
+
+        .warp-btn {
+            background: transparent;
+            border: 3px solid;
+            border-image: linear-gradient(45deg, var(--rainbow-1), var(--rainbow-3), var(--rainbow-5)) 1;
+            padding: 30px;
+            font-size: 1.8rem;
+            color: white;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            animation: btnWarp 4s infinite linear;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        @keyframes btnWarp {
+            0% { transform: perspective(1000px) rotateX(0deg) rotateY(0deg); }
+            25% { transform: perspective(1000px) rotateX(15deg) rotateY(15deg); }
+            50% { transform: perspective(1000px) rotateX(0deg) rotateY(0deg); }
+            75% { transform: perspective(1000px) rotateX(-15deg) rotateY(-15deg); }
+            100% { transform: perspective(1000px) rotateX(0deg) rotateY(0deg); }
+        }
+
+        .warp-btn i {
+            font-size: 3.5rem;
+            animation: iconSpin 2s infinite linear;
+        }
+
+        @keyframes iconSpin {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.5); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        /* QUANTUM FIREWORKS */
+        .quantum-fireworks {
+            height: 500px;
+            position: relative;
+            margin: 100px 0;
+            overflow: hidden;
+            border-radius: 50px;
+            background: rgba(0,0,0,0.5);
+            animation: quantumPulse 3s infinite alternate;
+        }
+
+        @keyframes quantumPulse {
+            0% { box-shadow: 0 0 50px var(--rainbow-1); }
+            100% { box-shadow: 0 0 100px var(--rainbow-3); }
+        }
+
+        .quantum-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(45deg, 
+                var(--rainbow-1), var(--rainbow-2), var(--rainbow-3),
+                var(--rainbow-4), var(--rainbow-5), var(--rainbow-6));
+            background-size: 600% 600%;
+            animation: rainbowBg 3s infinite linear;
+            border: none;
+            padding: 30px 60px;
+            font-size: 2.5rem;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            z-index: 10;
+            animation: quantumBtn 2s infinite alternate;
+        }
+
+        @keyframes rainbowBg {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        @keyframes quantumBtn {
+            0% { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) scale(1.2) rotate(360deg); }
+        }
+
+        /* INFINITE WAVE FOOTER */
+        .wave-footer {
+            text-align: center;
+            padding: 100px 20px;
+            margin-top: 150px;
+            position: relative;
+            overflow: hidden;
+            animation: footerWave 8s infinite ease-in-out;
+        }
+
+        @keyframes footerWave {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-50px); }
+        }
+
+        .infinite-wave {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+
+        .wave-char {
+            font-size: 4rem;
+            animation: charWave 3s infinite ease-in-out;
+            animation-delay: calc(var(--i) * 0.1s);
+            text-shadow: 0 0 30px currentColor;
+        }
+
+        @keyframes charWave {
+            0%, 100% { 
+                transform: translateY(0) scale(1); 
+                color: var(--rainbow-1);
+            }
+            25% { 
+                transform: translateY(-50px) scale(1.5); 
+                color: var(--rainbow-3);
+            }
+            50% { 
+                transform: translateY(0) scale(1); 
+                color: var(--rainbow-5);
+            }
+            75% { 
+                transform: translateY(50px) scale(1.3); 
+                color: var(--rainbow-2);
+            }
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 5rem;
+            background: linear-gradient(45deg, 
+                var(--rainbow-1), var(--rainbow-3), var(--rainbow-5));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: signatureFlow 4s infinite linear;
+            display: inline-block;
+            margin-top: 40px;
+        }
+
+        @keyframes signatureFlow {
+            0% { 
+                transform: skew(0deg) scale(1); 
+                filter: hue-rotate(0deg);
+            }
+            50% { 
+                transform: skew(10deg) scale(1.1); 
+                filter: hue-rotate(180deg);
+            }
+            100% { 
+                transform: skew(0deg) scale(1); 
+                filter: hue-rotate(360deg);
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .birthday-title { font-size: 5rem; }
+            .her-name-display { font-size: 4rem; }
+            .date-text { font-size: 3rem; }
+            .date-banner { flex-direction: column; gap: 20px; padding: 20px 40px; }
+            .cubes-container { grid-template-columns: 1fr; }
+            .letter { font-size: 2.5rem; }
+            .liquid-photo { min-width: 280px; height: 400px; }
+        }
+
+        @media (max-width: 480px) {
+            .birthday-title { font-size: 4rem; }
+            .her-name-display { font-size: 3rem; }
+            .signature { font-size: 3.5rem; }
+            .quantum-btn { font-size: 2rem; padding: 20px 40px; }
+        }
+
+        /* CUSTOM SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, var(--rainbow-1), var(--rainbow-3));
+            border-radius: 10px;
+            animation: scrollThumb 3s infinite alternate;
+        }
+
+        @keyframes scrollThumb {
+            0% { background: linear-gradient(45deg, var(--rainbow-1), var(--rainbow-3)); }
+            100% { background: linear-gradient(45deg, var(--rainbow-3), var(--rainbow-1)); }
+        }
+    </style>
+</head>
+<body>
+    <!-- NEON GRID BACKGROUND -->
+    <div class="neon-grid"></div>
+
+    <!-- FLOATING ORBS -->
+    <div class="orb-container" id="orbContainer"></div>
+
+    <!-- GLITCH EFFECT -->
+    <div class="glitch-container" id="glitchContainer"></div>
+
+    <div class="container">
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <div class="title-wrapper">
+                <h1 class="birthday-title">HAPPY BIRTHDAY!</h1>
+            </div>
+            
+            <div class="date-banner">
+                <i class="fas fa-calendar-heart date-icon" style="color: var(--rainbow-1);"></i>
+                <div class="date-text">JANUARY 15TH</div>
+                <i class="fas fa-birthday-cake date-icon" style="color: var(--rainbow-2);"></i>
+            </div>
+            
+            <h2 class="her-name-display" id="herName">MY BELOVED ANGEL</h2>
+            
+            <!-- FLOATING LETTERS -->
+            <div class="floating-letters">
+                <span class="letter" style="--i: 0; color: var(--rainbow-1);">Y</span>
+                <span class="letter" style="--i: 1; color: var(--rainbow-2);">O</span>
+                <span class="letter" style="--i: 2; color: var(--rainbow-3);">U</span>
+                <span class="letter" style="--i: 3; color: var(--rainbow-4);">'</span>
+                <span class="letter" style="--i: 4; color: var(--rainbow-5);">R</span>
+                <span class="letter" style="--i: 5; color: var(--rainbow-6);">E</span>
+                <span class="letter" style="--i: 6; color: var(--rainbow-1);"> </span>
+                <span class="letter" style="--i: 7; color: var(--rainbow-2);">A</span>
+                <span class="letter" style="--i: 8; color: var(--rainbow-3);">M</span>
+                <span class="letter" style="--i: 9; color: var(--rainbow-4);">A</span>
+                <span class="letter" style="--i: 10; color: var(--rainbow-5);">Z</span>
+                <span class="letter" style="--i: 11; color: var(--rainbow-6);">I</span>
+                <span class="letter" style="--i: 12; color: var(--rainbow-1);">N</span>
+                <span class="letter" style="--i: 13; color: var(--rainbow-2);">G</span>
+            </div>
+            
+            <p style="font-size: 2rem; max-width: 900px; margin: 0 auto; animation: textFloat 5s infinite ease-in-out;">
+                Today the universe celebrates the most spectacular person ever born! Every moment with you is pure magic! ✨
+            </p>
+        </section>
+
+        <!-- PARTICLE TEXT -->
+        <div class="particle-text">
+            <span class="particle-word" style="color: var(--rainbow-1);">T</span>
+            <span class="particle-word" style="color: var(--rainbow-2);">H</span>
+            <span class="particle-word" style="color: var(--rainbow-3);">E</span>
+            <span class="particle-word" style="color: var(--rainbow-4);"> </span>
+            <span class="particle-word" style="color: var(--rainbow-5);">M</span>
+            <span class="particle-word" style="color: var(--rainbow-6);">O</span>
+            <span class="particle-word" style="color: var(--rainbow-1);">S</span>
+            <span class="particle-word" style="color: var(--rainbow-2);">T</span>
+            <span class="particle-word" style="color: var(--rainbow-3);"> </span>
+            <span class="particle-word" style="color: var(--rainbow-4);">B</span>
+            <span class="particle-word" style="color: var(--rainbow-5);">E</span>
+            <span class="particle-word" style="color: var(--rainbow-6);">A</span>
+            <span class="particle-word" style="color: var(--rainbow-1);">U</span>
+            <span class="particle-word" style="color: var(--rainbow-2);">T</span>
+            <span class="particle-word" style="color: var(--rainbow-3);">I</span>
+            <span class="particle-word" style="color: var(--rainbow-4);">F</span>
+            <span class="particle-word" style="color: var(--rainbow-5);">U</span>
+            <span class="particle-word" style="color: var(--rainbow-6);">L</span>
+            <span class="particle-word" style="color: var(--rainbow-1);"> </span>
+            <span class="particle-word" style="color: var(--rainbow-2);">J</span>
+            <span class="particle-word" style="color: var(--rainbow-3);">A</span>
+            <span class="particle-word" style="color: var(--rainbow-4);">N</span>
+            <span class="particle-word" style="color: var(--rainbow-5);">U</span>
+            <span class="particle-word" style="color: var(--rainbow-6);">A</span>
+            <span class="particle-word" style="color: var(--rainbow-1);">R</span>
+            <span class="particle-word" style="color: var(--rainbow-2);">Y</span>
+            <span class="particle-word" style="color: var(--rainbow-3);"> </span>
+            <span class="particle-word" style="color: var(--rainbow-4);">1</span>
+            <span class="particle-word" style="color: var(--rainbow-5);">5</span>
+            <span class="particle-word" style="color: var(--rainbow-6);">T</span>
+            <span class="particle-word" style="color: var(--rainbow-1);">H</span>
+        </div>
+
+        <!-- 3D MESSAGE CUBES -->
+        <div class="cubes-container">
+            <div class="message-cube">
+                <div class="cube-face">
+                    <i class="fas fa-heart" style="font-size: 4rem; color: var(--rainbow-1); margin-bottom: 20px;"></i>
+                    <h3 style="font-size: 2.5rem; margin-bottom: 20px;">My Love For You</h3>
+                    <p style="font-size: 1.3rem;">Grows stronger with every moment we share</p>
+                </div>
+                <div class="cube-face">
+                    <i class="fas fa-star" style="font-size: 4rem; color: var(--rainbow-2); margin-bottom: 20px;"></i>
+                    <h3 style="font-size: 2.5rem; margin-bottom: 20px;">You Shine</h3>
+                    <p style="font-size: 1.3rem;">Brighter than all the stars in the sky</p>
+                </div>
+                <div class="cube-face">
+                    <i class="fas fa-gem" style="font-size: 4rem; color: var(--rainbow-3); margin-bottom: 20px;"></i>
+                    <h3 style="font-size: 2.5rem; margin-bottom: 20px;">Precious</h3>
+                    <p style="font-size: 1.3rem;">More valuable than all the treasures in the world</p>
+                </div>
+                <div class="cube-face">
+                    <i class="fas fa-magic" style="font-size: 4rem; color: var(--rainbow-4); margin-bottom: 20px;"></i>
+                    <h3 style="font-size: 2.5rem; margin-bottom: 20px;">Magical</h3>
+                    <p style="font-size: 1.3rem">You make every day feel like a fairy tale</p>
+                </div>
+                <div class="cube-face">
+                    <i class="fas fa-infinity" style="font-size: 4rem; color: var(--rainbow-5); margin-bottom: 20px;"></i>
+                    <h3 style="font-size: 2.5rem; margin-bottom: 20px;">Forever</h3>
+                    <p style="font-size: 1.3rem">My love for you is eternal and infinite</p>
+                </div>
+                <div class="cube-face">
+                    <i class="fas fa-fire" style="font-size: 4rem; color: var(--rainbow-6); margin-bottom: 20px;"></i>
+                    <h3 style="font-size: 2.5rem; margin-bottom: 20px;">Passion</h3>
+                    <p style="font-size: 1.
